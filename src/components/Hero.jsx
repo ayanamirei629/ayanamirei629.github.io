@@ -1,37 +1,70 @@
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, Github, Linkedin, Mail, Maximize, Pause, Play } from 'lucide-react';
+import BlackHoleBackground from './BlackHoleBackground';
+import { useMotionPause } from '../useMotionPause';
+import './Hero.css';
+
+const social = [
+  ['GitHub', Github, 'https://github.com/ayanamirei629'],
+  ['LinkedIn', Linkedin, 'https://linkedin.com/in/yinggehu/'],
+  ['Email', Mail, 'mailto:yhu893@uwo.ca'],
+];
 
 export default function Hero() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const zh = i18n.resolvedLanguage === 'zh';
   const base = import.meta.env.BASE_URL;
+  const [paused, setPaused] = useMotionPause();
+  const [immersive, setImmersive] = useState(false);
+  const enterRef = useRef(null);
+  const motionLabel = paused ? (zh ? '播放动效' : 'Play motion') : (zh ? '暂停动效' : 'Pause motion');
+  const enterLabel = zh ? '进入黑洞沉浸视图' : 'Explore the black hole';
   return (
-    <section id="about" className="hero">
-      <div className="site-container hero-layout">
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
-          <p className="eyebrow"><span className="status-dot" />{zh ? '计算机科学 · 研究与工程' : 'COMPUTER SCIENCE · RESEARCH & ENGINEERING'}</p>
-          <h1>{zh ? '胡英阁' : 'Yingge Hu'}<span className="hero-period">.</span></h1>
-          <p className="hero-alias">{zh ? 'Yingge Hu / Craig' : 'Also known as Craig'}</p>
-          <p className="hero-description">{zh ? '探索数据库系统、差分隐私与机器学习，将研究想法转化为可靠的数据系统。' : 'Exploring database systems, differential privacy, and machine learning. Turning research into reliable data systems.'}</p>
+    <section id="about" className="hero" aria-labelledby="hero-title">
+      <BlackHoleBackground immersive={immersive} onExit={() => {
+        setImmersive(false);
+        requestAnimationFrame(() => enterRef.current?.focus({ preventScroll: true }));
+      }} />
+      <div className="site-container hero-main">
+        <div className="hero-copy">
+          <p className="hero-kicker">{zh ? '计算机科学研究者 · 数据工程师' : 'Researcher & Data Engineer'}</p>
+          <h1 id="hero-title">{zh ? '胡英阁' : <>Yingge <em>Hu</em></>}<span>.</span></h1>
+          <p className="hero-bio">{zh
+            ? '我研究如何保护数据隐私，并为机器学习和量化研究构建可靠的数据系统。'
+            : 'I study data privacy and build systems for machine learning and quantitative research.'}</p>
           <div className="hero-identity">
-            <img src={base + 'avatar.png'} alt="Yingge Hu" width="48" height="48" />
-            <div><p>{zh ? '计算机科学硕士 · 2026 届' : 'MSc in Computer Science · Class of 2026'}</p><span>{zh ? '韦仕敦大学 · 加拿大' : 'Western University · Canada'}</span></div>
+            <img src={base + 'avatar-96.webp'} srcSet={base + 'avatar-144.webp 3x'} alt="" width="42" height="42" />
+            <div>
+              <p>{zh ? '计算机科学硕士' : 'MSc in Computer Science'}</p>
+              <span>{zh ? '韦仕敦大学 · 加拿大' : 'Western University · Canada'}</span>
+            </div>
           </div>
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">{zh ? '探索研究成果' : 'Explore my work'}<ArrowUpRight size={18} /></a>
-            <a className="button button-secondary" href={base + 'files/Resume_YH.pdf?v=2026-10-22'} target="_blank" rel="noopener noreferrer"><FileDown size={17} />{t('hero.resume')}</a>
+            <a className="hero-primary" href="#projects">{zh ? '探索研究成果' : 'Explore my work'}<ArrowDownRight size={19} strokeWidth={1.8} /></a>
+            <div className="hero-socials">
+              {social.map(([name, Icon, href]) => (
+                <a key={name} href={href} title={zh && name === 'Email' ? '邮件联系' : name} aria-label={zh && name === 'Email' ? '邮件联系' : name}
+                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <Icon size={20} strokeWidth={1.55} />
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="hero-socials">
-            <a href="https://github.com/ayanamirei629" target="_blank" rel="noopener noreferrer"><Github size={16} />GitHub</a>
-            <a href="https://linkedin.com/in/yinggehu/" target="_blank" rel="noopener noreferrer"><Linkedin size={16} />LinkedIn</a>
-            <a href="mailto:yhu893@uwo.ca"><Mail size={16} />{zh ? '邮件联系' : 'Email'}</a>
-          </div>
-          <div className="hero-latest"><span>{zh ? '近况' : 'NOW'}</span><a href="#paper">{zh ? '第一作者 · EDBT 2027 投稿' : 'First-author submission · EDBT 2027'}<ArrowUpRight size={13} /></a><a href="#competition">{zh ? '香港资管比赛' : 'Hong Kong competition'}<ArrowUpRight size={13} /></a></div>
-        </motion.div>
-        <div className="hero-art-label" aria-hidden="true"><span>01 / EVENT HORIZON</span><p>{zh ? '在已知的边界，保持好奇。' : 'Curiosity at the edge of the known.'}</p></div>
+        </div>
       </div>
-      <div className="site-container hero-bottom"><a href="#projects"><ArrowDown size={16} />{zh ? '向下探索' : 'SCROLL TO EXPLORE'}</a><span>{zh ? '数据库 / 隐私 / 机器学习' : 'DATABASES / PRIVACY / MACHINE LEARNING'}</span></div>
+      <div className="site-container hero-footer">
+        <a className="hero-scroll" href="#projects"><ArrowDown size={16} strokeWidth={1.5} />{zh ? '向下探索' : 'Scroll to explore'}</a>
+        <div className="hero-scene-controls">
+          <button type="button" ref={enterRef} onClick={() => setImmersive(true)} className="scene-expand" title={enterLabel} aria-label={enterLabel} aria-haspopup="dialog">
+            <Maximize size={15} strokeWidth={1.5} /><span>{zh ? '沉浸探索' : 'Immersive view'}</span>
+          </button>
+          <span className="control-divider" />
+          <button className="scene-pause" type="button" onClick={() => setPaused(!paused)} aria-label={motionLabel} title={motionLabel}>
+            {paused ? <Play size={16} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
+          </button>
+        </div>
+      </div>
     </section>
   );
 }

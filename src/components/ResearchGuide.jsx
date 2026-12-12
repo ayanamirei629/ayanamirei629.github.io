@@ -2,32 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Compass, Minus, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { guideCopy } from '../data/researchUpdates';
+import { useMotionPause } from '../useMotionPause';
 import './ResearchGuide.css';
 
 const topics = ['intro', 'paper', 'quant', 'competition', 'experience', 'contact'];
-const sections = { about: 'intro', projects: 'paper', news: 'competition', experience: 'experience', education: 'intro', publications: 'paper', skills: 'experience', activity: 'experience', personal: 'intro', reading: 'paper', contact: 'contact' };
+const sections = { about: 'intro', projects: 'paper', news: 'experience', experience: 'experience', education: 'intro', publications: 'paper', skills: 'experience', activity: 'experience', personal: 'intro', reading: 'paper', contact: 'contact' };
 const tones = { intro: 'gold', paper: 'teal', quant: 'teal', competition: 'gold', experience: 'blue', database: 'blue', imaging: 'violet', contact: 'gold' };
-const initialOpen = () => {
-  try { return window.innerWidth >= 1024 && !sessionStorage.getItem('portfolio-guide-seen'); }
-  catch { return false; }
-};
-const initialPaused = () => {
-  try { return localStorage.getItem('portfolio-motion') === 'paused'; }
-  catch { return false; }
-};
+const compactQuery = '(max-width: 767px), (max-height: 540px)';
+const character = import.meta.env.BASE_URL + 'guide/research-companion';
 
 export default function ResearchGuide() {
   const { i18n } = useTranslation();
   const zh = i18n.resolvedLanguage === 'zh';
   const copy = guideCopy[zh ? 'zh' : 'en'];
-  const [open, setOpen] = useState(initialOpen);
-  const [minimized, setMinimized] = useState(() => window.innerWidth < 768);
+  const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(() => window.matchMedia(compactQuery).matches);
+  const [minimized, setMinimized] = useState(false);
   const [context, setContext] = useState('intro');
   const [selected, setSelected] = useState(null);
-  const [paused, setPaused] = useState(initialPaused);
+  const [paused, setPaused] = useMotionPause();
   const [speaking, setSpeaking] = useState(false);
   const [speechError, setSpeechError] = useState(false);
-  const avatarRef = useRef(null);
   const launcherRef = useRef(null);
   const closeRef = useRef(null);
   const utteranceRef = useRef(null);
@@ -36,40 +31,71 @@ export default function ResearchGuide() {
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
   useEffect(() => {
-    try { sessionStorage.setItem('portfolio-guide-seen', '1'); } catch { /* Optional preference. */ }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = window.innerHeight * .4;
-      let current = 'intro';
-      document.querySelectorAll('main section[id], [data-guide-topic]').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= line && rect.bottom > line) current = el.dataset.guideTopic || sections[el.id] || current;
-      });
-      setContext(current);
-      document.documentElement.dataset.tone = tones[current];
+    const main = document.querySelector('main');
+    if (!main || !('IntersectionObserver' in window)) return undefined;
+
+    // Observe a narrow band at reading height, including nested project cards.
+    // Pixel margins keep this band vertical even on very wide screens.
+    const selector = 'section[id], [data-guide-topic]';
+    const visible = new Set();
+    let observer;
+    let height = 0;
+    const observe = () => {
+      if (height === window.innerHeight) return;
+      height = window.innerHeight;
+      observer?.disconnect();
+      visible.clear();
+      const top = Math.floor(height * .4);
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        let current;
+        for (const el of visible) {
+          if (el.dataset.guideTopic) {
+            current = el.dataset.guideTopic;
+            break;
+          }
+          current = sections[el.id] || current;
+        }
+        if (current && tones[current]) {
+          setContext(current);
+          if (document.documentElement.dataset.tone !== tones[current]) {
+            document.documentElement.dataset.tone = tones[current];
+          }
+        }
+      }, { rootMargin: `-${top}px 0px -${height - top - 2}px 0px` });
+      main.querySelectorAll(selector).forEach(el => observer.observe(el));
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
+    observe();
+    // Below-the-fold sections may mount after the guide.
+    const changes = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.matches(selector)) observer.observe(node);
+          node.querySelectorAll(selector).forEach(el => observer.observe(el));
+        }
+        for (const node of record.removedNodes) {
+          if (!(node instanceof Element)) continue;
+          for (const el of visible) if (node.contains(el)) visible.delete(el);
+        }
+      }
+    });
+    changes.observe(main, { childList: true, subtree: true });
+    window.addEventListener('resize', observe);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+      changes.disconnect();
+      window.removeEventListener('resize', observe);
       delete document.documentElement.dataset.tone;
     };
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.motion = paused ? 'paused' : 'running';
-    try { localStorage.setItem('portfolio-motion', paused ? 'paused' : 'running'); } catch { /* Optional preference. */ }
-    window.dispatchEvent(new Event('portfolio-motion-change'));
-  }, [paused]);
-
-  useEffect(() => {
-    const mobile = window.matchMedia('(max-width: 767px)');
-    const shrink = () => { if (mobile.matches) { setOpen(false); setMinimized(true); } };
+    const mobile = window.matchMedia(compactQuery);
+    const shrink = () => setCompact(mobile.matches);
     mobile.addEventListener('change', shrink);
     return () => mobile.removeEventListener('change', shrink);
   }, []);
@@ -93,7 +119,7 @@ export default function ResearchGuide() {
       // Leave Escape to a focused navigation menu when the guide is not its target.
       if (event.key === 'Escape' && !document.querySelector('.menu-toggle[aria-expanded="true"]')) {
         setOpen(false);
-        requestAnimationFrame(() => avatarRef.current?.focus());
+        requestAnimationFrame(() => launcherRef.current?.focus());
       }
     };
     document.addEventListener('keydown', escape);
@@ -112,10 +138,15 @@ export default function ResearchGuide() {
     setSpeaking(true);
     window.speechSynthesis.speak(utterance);
   };
-  const openGuide = () => {
-    setMinimized(false);
-    setOpen(true);
-    requestAnimationFrame(() => closeRef.current?.focus());
+  const toggleGuide = () => {
+    if (open) {
+      setOpen(false);
+      launcherRef.current?.focus();
+    } else {
+      if (!compact) setMinimized(false);
+      setOpen(true);
+      requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
+    }
   };
   const minimize = () => {
     setOpen(false);
@@ -134,13 +165,15 @@ export default function ResearchGuide() {
     target.focus({ preventScroll: true });
   };
 
-  return <aside className={`research-guide ${minimized ? 'is-minimized' : ''} ${speaking ? 'is-speaking' : ''}`} aria-label={zh ? 'Craig 的网站向导' : 'Craig’s website guide'}>
+  const small = compact || minimized;
+  const launcherLabel = open ? (zh ? '收起研究向导' : 'Close research guide') : (zh ? '打开研究向导' : 'Open research guide');
+  return <aside className={`research-guide ${small ? 'is-minimized' : ''} ${speaking ? 'is-speaking' : ''}`} aria-label={zh ? 'Craig 的网站向导' : 'Craig’s website guide'}>
     {open && <div className="guide-bubble" id="research-guide-panel" role="region" aria-labelledby="guide-heading">
-      <div className="guide-header"><span><i />{zh ? 'Craig 的研究向导' : 'CRAIG’S RESEARCH GUIDE'}</span><button ref={closeRef} onClick={() => { setOpen(false); requestAnimationFrame(() => avatarRef.current?.focus()); }} aria-label={zh ? '收起对话' : 'Close conversation'}><X size={18} /></button></div>
-      <p className="guide-context">{selected ? (zh ? '你选择的话题' : 'YOUR SELECTED TOPIC') : (zh ? '跟随当前页面' : 'FOLLOWING YOUR EXPLORATION')}<span>{copy[active].label}</span></p>
+      <div className="guide-header"><span><Compass size={15} />{zh ? 'Craig 的研究向导' : 'CRAIG’S RESEARCH GUIDE'}</span><button ref={closeRef} onClick={toggleGuide} aria-label={zh ? '收起对话' : 'Close conversation'}><X size={18} /></button></div>
+      <p className="guide-context">{selected ? (zh ? '所选话题' : 'Selected topic') : (zh ? '当前章节' : 'On this page')}<span>{message.label}</span></p>
       <div className="guide-message" key={`${active}-${zh}`}><h2 id="guide-heading">{message.heading}</h2><p aria-live="polite">{message.body}</p></div>
       <a className="guide-action" href={message.link} onClick={followLink}>{message.action}<ArrowRight size={17} /></a>
-      <div className="guide-topics" aria-label={zh ? '选择导览话题' : 'Choose a guide topic'}>{topics.map(topic => <button key={topic} aria-pressed={active === topic} onClick={() => setSelected(topic)}>{copy[topic].label}</button>)}</div>
+      <div className="guide-topics" role="group" aria-label={zh ? '选择导览话题' : 'Choose a guide topic'}>{topics.map(topic => <button key={topic} aria-pressed={active === topic} onClick={() => setSelected(topic)}>{copy[topic].label}</button>)}</div>
       <div className="guide-utilities">
         <button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? <Play size={14} /> : <Pause size={14} />}{paused ? (zh ? '恢复动效' : 'Motion on') : (zh ? '暂停动效' : 'Pause motion')}</button>
         {canSpeak && <button onClick={speak} aria-pressed={speaking}>{speaking ? <VolumeX size={14} /> : <Volume2 size={14} />}{speaking ? (zh ? '停止朗读' : 'Stop') : (zh ? '朗读' : 'Read aloud')}</button>}
@@ -148,11 +181,14 @@ export default function ResearchGuide() {
       </div>
       {speechError && <p className="guide-speech-error" role="status">{zh ? '此浏览器暂时无法朗读，请阅读上方文字。' : 'Speech is unavailable in this browser. The summary is above.'}</p>}
     </div>}
-    {minimized ? <button ref={launcherRef} className="guide-launcher" aria-expanded="false" aria-controls="research-guide-panel" onClick={openGuide}><Compass size={18} />{zh ? '研究向导' : 'Guide'}</button> : <div className="guide-character-wrap">
-      <button className="guide-minimize" onClick={minimize} aria-label={zh ? '最小化向导' : 'Minimize guide'}><Minus size={15} /></button>
-      <button ref={avatarRef} className="guide-character" aria-label={open ? (zh ? '收起研究向导' : 'Close research guide') : (zh ? '打开研究向导' : 'Open research guide')} aria-expanded={open} aria-controls="research-guide-panel" onClick={() => open ? setOpen(false) : openGuide()}>
-        <span className="guide-orbit" aria-hidden="true" /><img src={`${import.meta.env.BASE_URL}guide/research-companion.png`} alt="" width="984" height="1600" /><span className="guide-character-label"><i />{zh ? '和我一起探索' : 'Explore with me'}</span>
+    <div className="guide-character-wrap">
+      <button ref={launcherRef} className={small ? 'guide-launcher' : 'guide-character'} aria-label={launcherLabel} aria-expanded={open} aria-controls={open ? 'research-guide-panel' : undefined} onClick={toggleGuide}>
+        {small ? <Compass size={20} /> : <>
+          <img src={`${character}-66.webp`} srcSet={`${character}-132.webp 2x, ${character}-198.webp 3x`} alt="" width="66" height="111" decoding="async" />
+          <span className="guide-character-label">{zh ? '研究向导' : 'Research guide'}</span>
+        </>}
       </button>
-    </div>}
+      {!small && <button className="guide-minimize" onClick={minimize} aria-label={zh ? '最小化向导' : 'Minimize guide'}><Minus size={15} /></button>}
+    </div>
   </aside>;
 }

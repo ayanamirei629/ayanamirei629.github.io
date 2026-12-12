@@ -17,7 +17,7 @@
     "email2": "yingge.hu@alumni.utoronto.ca",
     "phone": "647-860-1462",
     "location": "安大略省伦敦市 / 安大略省多伦多市",
-    "summary": "探索数据库系统、差分隐私与机器学习，将研究想法转化为可靠的数据系统。",
+    "summary": "我研究数据隐私，并为机器学习和量化研究构建数据系统。",
     "backgroundHint": "移动以弯曲吸积盘光线",
     "viewWork": "探索研究成果",
     "resume": "下载简历",
@@ -28,16 +28,34 @@
     "subtitle": "我的学术与职业历程时间线",
     "items": [
       {
-        "date": "2026 年 10 月",
-        "text": "作为第一作者，将《Soft Voting for Policy-Aware Private Data Synthesis》投稿至 EDBT 2027。提出 BF-Soft 并分析软投票在策略感知隐私中的适用条件。当前为投稿状态。",
+        "date": "2027 年 1 月 · 计划",
+        "text": "我计划于 2027 年 1 月开始在韦仕敦大学参加 Mitacs Accelerate 研究实习。",
+        "link": "#mitacs",
+        "linkLabel": "查看我的经历"
+      },
+      {
+        "date": "修订中",
+        "text": "我正在修订第一作者论文《Soft Voting for Policy-Aware Private Data Synthesis》，投稿会议为 EDBT 2027。我们研究软投票在什么条件下能提高隐私合成数据的准确性。",
         "link": "#paper",
         "linkLabel": "查看论文"
       },
       {
+        "date": "2026 年 12 月",
+        "text": "更新了个股监测页面，支持查询 264 只股票和 ETF 的价格与成交量，并统计最近交易日的上涨和下跌家数。",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "打开个股监测"
+      },
+      {
         "date": "2026 年 10 月",
-        "text": "Golden Finger / P8 接入 IBKR 模拟交易，加入版本化规则、信号来源记录与交易前检查，独立累计版本切换后的前瞻模拟结果。",
+        "text": "与 Gautham Ramesh Babu 和 Mostafa Milani 合作，将策略感知隐私数据合成的研究论文投稿至 EDBT 2027。",
+        "link": "#paper",
+        "linkLabel": "了解 BF-Soft"
+      },
+      {
+        "date": "2026 年 10 月",
+        "text": "将 Golden Finger / P8 接入 IBKR 模拟交易，记录每笔交易的信号来源、当时使用的策略版本和交易前检查结果。",
         "link": "#quant-project",
-        "linkLabel": "查看 P8 模拟记录"
+        "linkLabel": "查看 P8 持仓快照"
       },
       {
         "date": "2026 年 9 月",
@@ -45,9 +63,9 @@
       },
       {
         "date": "2026年7月",
-        "text": "发布AI时代市场状态自适应量化研究的最新公开结果。报告只展示证据与验证状态，不公开内部实现逻辑。",
-        "link": "research/quant-report-portal.html",
-        "linkLabel": "查看公开报告"
+        "text": "发布量化研究简报，比较不同市场环境中的策略表现，并介绍如何验证结果。",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "查看当前研究报告"
       },
       {
         "date": "2026年1月",
@@ -59,7 +77,7 @@
       },
       {
         "date": "2025年6月",
-        "text": "毕业于多伦多大学电气与计算机工程专业。"
+        "text": "毕业于多伦多大学，获计算机工程应用科学学士学位。"
       },
       {
         "date": "2025年6月",
@@ -79,7 +97,7 @@
       },
       {
         "date": "2021年9月",
-        "text": "开始在可口可乐 O2O 团队担任数据工程师实习生。"
+        "text": "加入可口可乐饮料公司的商业智能团队，担任数据工程实习生。"
       },
       {
         "date": "2018年9月",
@@ -97,7 +115,7 @@
         "period": "2025年9月 – 2026年9月",
         "degree": "计算机科学理学硕士",
         "gpa": "GPA: 4.0/4.0",
-        "courses": "相关课程：数据管理、高级机器学习"
+        "courses": "数据管理、机器学习、计算机视觉与信息可视化"
       },
       {
         "name": "多伦多大学 (University of Toronto)",
@@ -105,7 +123,7 @@
         "period": "2020年9月 – 2025年6月",
         "degree": "计算机工程应用科学学士",
         "gpa": "",
-        "courses": "研究方向：存算分离数据库、超大规模数据处理、机器学习"
+        "courses": "操作系统、计算机网络、数据库与深度学习"
       }
     ]
   },
@@ -114,10 +132,18 @@
     "subtitle": "专业与学术贡献",
     "items": [
       {
+        "id": "mitacs",
+        "org": "韦仕敦大学",
+        "role": "Mitacs Accelerate 研究实习生",
+        "period": "2027 年 1 月 · 计划",
+        "desc": "",
+        "bullets": []
+      },
+      {
         "org": "独立量化研究",
         "role": "量化研究员与工程师",
         "period": "2026 年 3 月 – 至今",
-        "desc": "开发时点一致的美股研究流程，采用滚动样本外验证与回撤控制；同时构建 Golden Finger / P8 模拟组合系统，记录信号来源、策略版本和执行检查。",
+        "desc": "我用滚动样本外数据检验美股策略，并在个股监测页面展示每日价格和成交量。P8 暂停模拟交易后，我持续观察固定持仓的市值变化。",
         "bullets": [],
         "timeline": [
           {
@@ -143,6 +169,10 @@
           {
             "date": "2026 年 10 月",
             "text": "上线 P8 独立模拟执行流程，将历史研究与版本切换后的前瞻记录分开。"
+          },
+          {
+            "date": "2026 年 12 月",
+            "text": "在公开的个股监测页面加入交互式 K 线图和市场涨跌家数统计。"
           }
         ]
       },
@@ -150,17 +180,17 @@
         "org": "韦仕敦大学 DB Lab",
         "role": "研究助理",
         "period": "2026 年 1 月 – 至今",
-        "desc": "在 Mostafa Milani 教授指导下研究策略感知的隐私数据合成。作为第一作者提出 BF-Soft 温度平滑投票机制，相关论文于 2026 年 10 月投稿 EDBT 2027。",
+        "desc": "我在 Mostafa Milani 教授指导下研究隐私数据合成。2026 年 10 月，我以第一作者身份将 BF-Soft 论文投稿至 EDBT 2027，目前正在修订。",
         "bullets": [
-          "研究策略图跨度、温度与敏感度的关系，并给出独立于候选数量的紧致闭式敏感度界。",
-          "在真实与合成数据上评估方法，分析强隐私预算下的优势及较弱预算下的局限。"
+          "推导出由隐私策略图的跨度和投票温度决定的紧致敏感度界，适用于任意数量的候选项。",
+          "在真实与合成数据集上对比两种投票方式。当隐私策略只保护狭窄的数值变化时，较强的隐私约束下软投票误差更小，较弱约束下则硬投票表现更好。"
         ]
       },
       {
         "org": "多伦多大学 Far Data Lab",
         "role": "研究助理",
         "period": "2023年9月 – 2025年6月",
-        "desc": "与张启震教授合作进行最前沿的超大规模数据管理研究，专注于存算分离数据库系统和网络性能分析。",
+        "desc": "我与张启震教授合作，追踪计算和存储分布在不同机器时，TiDB 事务各个环节的延迟。",
         "bullets": [
           "构建了基于 eBPF 的延迟追踪工具，用于 TCP/IP/MAC 各层的跨层开销分析，应用于 TiDB 事务场景。",
           "在 CloudLab 上以存算分离架构部署和评估 TiDB，研究带宽和存储位置对分布式事务性能的影响。",
@@ -192,11 +222,11 @@
         "name": "量化研究与模拟执行",
         "tag": "量化研究",
         "tech": "Point-in-time Data, Walk-Forward Validation, IBKR Paper",
-        "desc": "围绕市场状态、策略选择与回撤约束敞口进行证据优先研究。公开报告展示最新结果、基准比较与验证边界，同时保留内部实现。",
-        "link": "research/quant-report-portal.html",
-        "linkLabel": "查看最新公开报告",
+        "desc": "按代码搜索股票和 ETF，按行业筛选标的。切换时间区间，对照日 K 线、20 日均线和成交量，查看价格变化。",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "打开互动个股监测",
         "id": "quant",
-        "shortDesc": "连接市场状态研究、滚动样本外验证与可审计的组合执行。Golden Finger / P8 用独立记录跟踪每次信号、策略版本与模拟交易。"
+        "shortDesc": "我用每个交易日当时可获得的数据检验美股策略。Golden Finger / P8 暂停模拟交易后，我保持持仓数量不变，观察价格波动对持仓价值的影响。"
       },
       {
         "name": "数据系统中的隐私保护",
@@ -204,7 +234,7 @@
         "tech": "Pufferfish, Blowfish, 数据管理",
         "desc": "在韦仕敦大学 DB Lab，围绕 Pufferfish 与 Blowfish 框架探索数据管理中的隐私保护机制。",
         "id": "privacy",
-        "shortDesc": "围绕 Blowfish 策略感知隐私与合成数据开展研究；最新进展见上方 BF-Soft 第一作者论文。"
+        "shortDesc": "合成数据时需要加入多少噪声？我们在 BF-Soft 研究中分析了隐私策略对噪声大小的影响。"
       },
       {
         "name": "存算分离数据库性能分析",
@@ -245,14 +275,14 @@
       {
         "name": "多伦多大学机器人协会",
         "tag": "网站主管",
-        "tech": "vuepress",
-        "desc": "2024-2025年期间志愿担任 UTRA 网站主管。"
+        "tech": "VuePress",
+        "desc": "2024 至 2025 年，我担任多伦多大学机器人协会的志愿网站主管，负责网站改版。"
       },
       {
-        "name": "游戏社区支持者",
-        "tag": "Web 开发",
-        "tech": "h5",
-        "desc": "我志愿设计和更新游戏社区活动，作为存档保留以展示过去的 Web 开发工作。",
+        "name": "游戏绘画社区",
+        "tag": "志愿网站开发",
+        "tech": "HTML5",
+        "desc": "我为游戏绘画社区搭建网站，每周发布活动。早期网站仍可在存档中浏览。",
         "archiveLink": true
       }
     ]
@@ -284,7 +314,7 @@
     "categories": [
       {
         "name": "编程语言",
-        "items": "C, C++, Python"
+        "items": "Python, SQL, C, C++"
       },
       {
         "name": "云与平台",
@@ -292,19 +322,19 @@
       },
       {
         "name": "数据工程",
-        "items": "数据管道 (Data Pipeline), ETL, HiveSQL, PySpark"
+        "items": "PySpark, ETL, HiveSQL"
       },
       {
-        "name": "数据库概念",
-        "items": "分布式数据库, 存算分离数据库 (Disaggregated Database)"
+        "name": "数据库",
+        "items": "TiDB, PostgreSQL, SQLite"
       },
       {
-        "name": "机器学习平台",
-        "items": "PyTorch"
+        "name": "系统与追踪",
+        "items": "Linux, eBPF, Prometheus"
       },
       {
-        "name": "机器学习概念",
-        "items": "计算机视觉 (Computer Vision), 可解释性 AI (Explainable AI)"
+        "name": "机器学习",
+        "items": "PyTorch, 计算机视觉, 时间序列"
       }
     ]
   },
@@ -312,10 +342,10 @@
     "title": "研究之外",
     "subtitle": "代码之外",
     "items": [
-      "分析能力强且注重细节。",
-      "对数据库系统、查询优化以及技术与金融市场的交叉领域具有浓厚兴趣。",
-      "具有良好的审美，为人谦逊。",
-      "擅长打乒乓球。"
+      "我喜欢从一个微小的异常出发，追到能解释它的原因。",
+      "我对数据库怎样更快地回答同一个问题，以及市场怎样消化新信息很感兴趣。",
+      "我很在意字体、光线和页面滑动时的节奏。",
+      "离开电脑后，我喜欢打乒乓球。"
     ]
   },
   "papers": {

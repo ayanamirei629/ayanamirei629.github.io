@@ -17,7 +17,7 @@
     "email2": "yingge.hu@alumni.utoronto.ca",
     "phone": "647-860-1462",
     "location": "London, ON / Toronto, ON",
-    "summary": "Exploring database systems, differential privacy, and machine learning. Turning research into reliable data systems.",
+    "summary": "I study data privacy and build systems for machine learning and quantitative research.",
     "backgroundHint": "Move to bend the accretion light",
     "viewWork": "Explore my work",
     "resume": "Résumé",
@@ -28,16 +28,34 @@
     "subtitle": "A timeline of my academic and professional journey",
     "items": [
       {
-        "date": "Oct 2026",
-        "text": "Submitted Soft Voting for Policy-Aware Private Data Synthesis to EDBT 2027 as first author. The paper introduces BF-Soft and studies when soft voting benefits policy-aware privacy. Submission pending acceptance.",
+        "date": "Jan 2027 · Planned",
+        "text": "A Mitacs Accelerate research internship at Western University is planned for January 2027.",
+        "link": "#mitacs",
+        "linkLabel": "View my experience"
+      },
+      {
+        "date": "In revision",
+        "text": "I’m revising my first-author paper, Soft Voting for Policy-Aware Private Data Synthesis, for EDBT 2027. We study when soft voting improves the accuracy of private synthetic data.",
         "link": "#paper",
         "linkLabel": "Explore the paper"
       },
       {
+        "date": "Dec 2026",
+        "text": "Updated my stock monitor with price and volume charts for 264 stocks and ETFs. It also shows how many symbols rose or fell in the latest session.",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "Open the stock monitor"
+      },
+      {
         "date": "Oct 2026",
-        "text": "Golden Finger / P8 now runs through an IBKR paper-trading workflow with versioned rules, signal provenance and pre-trade checks. Forward results are tracked separately after the version cutover.",
+        "text": "Submitted our paper on policy-aware data synthesis to EDBT 2027 with Gautham Ramesh Babu and Mostafa Milani.",
+        "link": "#paper",
+        "linkLabel": "Read about BF-Soft"
+      },
+      {
+        "date": "Oct 2026",
+        "text": "Launched the Golden Finger / P8 workflow for IBKR paper trading. It recorded the source of each signal, the rules in effect and the checks performed before each trade.",
         "link": "#quant-project",
-        "linkLabel": "View the P8 paper snapshot"
+        "linkLabel": "View the P8 holdings snapshot"
       },
       {
         "date": "Sept 2026",
@@ -45,13 +63,13 @@
       },
       {
         "date": "Jul 2026",
-        "text": "Published the latest public result from my AI-era, regime-aware quantitative research. The brief reports evidence and validation status without exposing implementation logic.",
-        "link": "research/quant-report-portal.html",
-        "linkLabel": "Read the public report"
+        "text": "Published a research brief on how strategies performed across different market conditions and how I tested the results.",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "Open the current research report"
       },
       {
         "date": "Jan 2026",
-        "text": "Started new research on Differential Privacy under the guidance of Professor Mostafa Milani at Western University's DB Lab."
+        "text": "Began studying differential privacy with Professor Mostafa Milani at Western University’s DB Lab."
       },
       {
         "date": "Sept 2025",
@@ -59,7 +77,7 @@
       },
       {
         "date": "June 2025",
-        "text": "Graduated from University of Toronto in Electrical and Computer Engineering."
+        "text": "Graduated from the University of Toronto with a BASc in Computer Engineering."
       },
       {
         "date": "June 2025",
@@ -79,7 +97,7 @@
       },
       {
         "date": "Sept 2021",
-        "text": "Started Data Engineer intern at Coca Cola in the O2O team."
+        "text": "Joined the BI team at Coca-Cola Beverages as a data engineering intern."
       },
       {
         "date": "Sept 2018",
@@ -97,7 +115,7 @@
         "period": "Sept 2025 – Sept 2026",
         "degree": "Master of Science in Computer Science",
         "gpa": "GPA: 4.0/4.0",
-        "courses": "Relevant Coursework: Data Management, Advanced Machine Learning"
+        "courses": "Data management, machine learning, computer vision and information visualization"
       },
       {
         "name": "University of Toronto",
@@ -105,7 +123,7 @@
         "period": "Sept 2020 – June 2025",
         "degree": "Bachelor of Applied Science in Computer Engineering",
         "gpa": "",
-        "courses": "Focus: Disaggregated Database, Hyperscale Data Processing, Machine Learning"
+        "courses": "Operating systems, networks, databases and deep learning"
       }
     ]
   },
@@ -114,10 +132,18 @@
     "subtitle": "Professional and academic contributions",
     "items": [
       {
+        "id": "mitacs",
+        "org": "Western University",
+        "role": "Mitacs Accelerate Research Intern",
+        "period": "Jan 2027 · Planned",
+        "desc": "",
+        "bullets": []
+      },
+      {
         "org": "Independent Quantitative Research",
         "role": "Quantitative Researcher & Engineer",
         "period": "Mar 2026 – Present",
-        "desc": "Developing point-in-time U.S. equity research with walk-forward validation and drawdown controls, alongside the Golden Finger / P8 paper portfolio system with signal provenance, versioned specifications and execution checks.",
+        "desc": "I test U.S. equity strategies on successive periods of unseen data. My stock monitor shows daily prices and volume. P8 paper trading is paused, so I track changes in the value of fixed holdings.",
         "bullets": [],
         "timeline": [
           {
@@ -143,6 +169,10 @@
           {
             "date": "Oct 2026",
             "text": "Introduced the P8 paper-execution workflow, separating historical research from its post-cutover forward record."
+          },
+          {
+            "date": "Dec 2026",
+            "text": "Added interactive candlestick charts and market breadth to the public stock monitor."
           }
         ]
       },
@@ -150,17 +180,17 @@
         "org": "Western University DB Lab",
         "role": "Research Assistant",
         "period": "Jan 2026 – Present",
-        "desc": "Researching policy-aware private data synthesis with Professor Mostafa Milani. First author of the BF-Soft paper, submitted to EDBT 2027 in October 2026.",
+        "desc": "I study private data synthesis with Professor Mostafa Milani. Our paper on BF-Soft, which I submitted as first author in October 2026, is in revision for EDBT 2027.",
         "bullets": [
-          "Derived a tight closed-form sensitivity bound in policy-graph reach and temperature, independent of candidate count.",
-          "Evaluated real and synthetic datasets, identifying gains under strong privacy budgets and reversals at weaker budgets."
+          "Derived a tight sensitivity bound that depends on the reach of the privacy policy graph and the voting temperature. It holds for any number of candidates.",
+          "Tested BF-Soft on real and synthetic datasets. Under narrow numeric policies, soft voting reduced error under stronger privacy constraints. Hard voting performed better under weaker constraints."
         ]
       },
       {
         "org": "University of Toronto Far Data Lab",
         "role": "Research Assistant",
         "period": "Sept 2023 – June 2025",
-        "desc": "Collaborated with Professor Qizhen Zhang on state-of-the-art Hyperscale Data Management, focusing on disaggregated database systems and network performance analysis.",
+        "desc": "I worked with Professor Qizhen Zhang to trace where TiDB transactions spend time when compute and storage run on separate machines.",
         "bullets": [
           "Built an eBPF-based latency tracing tool for TCP/IP/MAC layers to analyze cross-layer overhead in TiDB transactions.",
           "Deployed and evaluated TiDB on CloudLab in disaggregated data settings, studying the impact of bandwidth and storage placement on distributed transaction performance.",
@@ -192,11 +222,11 @@
         "name": "Quantitative research & paper execution",
         "tag": "Quant Research",
         "tech": "Point-in-time Data, Walk-Forward Validation, IBKR Paper",
-        "desc": "An evidence-first study of market regimes, strategy selection and drawdown-aware exposure. The public report presents current results, benchmark comparisons and validation limits while keeping the implementation private.",
-        "link": "research/quant-report-portal.html",
-        "linkLabel": "View latest public report",
+        "desc": "Find stocks and ETFs by symbol or sector. Switch time periods to compare daily prices with the 20-day moving average and check trading volume.",
+        "link": "research/quant-report-portal.html#AA",
+        "linkLabel": "Open interactive stock monitor",
         "id": "quant",
-        "shortDesc": "Connecting market-regime research and walk-forward validation with auditable portfolio execution. Golden Finger / P8 tracks signals, strategy versions and paper trades through independent records."
+        "shortDesc": "I test U.S. equity strategies using the information available on each trading day. With Golden Finger / P8 paper trading paused, I track how changing prices affect the same holdings."
       },
       {
         "name": "Privacy in Data Systems",
@@ -204,7 +234,7 @@
         "tech": "Pufferfish, Blowfish, Data Management",
         "desc": "Investigating privacy-preserving data management through the Pufferfish and Blowfish frameworks at Western University’s DB Lab.",
         "id": "privacy",
-        "shortDesc": "Research on Blowfish policy-aware privacy and synthetic data. The first-author BF-Soft paper above presents the latest work."
+        "shortDesc": "How does a privacy policy affect the noise needed to generate synthetic data? Our BF-Soft study explores that question."
       },
       {
         "name": "Tracing Database Performance",
@@ -245,14 +275,14 @@
       {
         "name": "University of Toronto Robotics Association",
         "tag": "Web Director",
-        "tech": "vuepress",
-        "desc": "I volunteered as a web director for UTRA website in 2024-2025."
+        "tech": "VuePress",
+        "desc": "I led the volunteer website redesign for the University of Toronto Robotics Association in 2024–25."
       },
       {
-        "name": "Game Community Supporter",
-        "tag": "Web Dev",
-        "tech": "h5",
-        "desc": "I volunteered design and update activities for game community, preserved as an archive to showcase past web development work.",
+        "name": "Game art community",
+        "tag": "Volunteer web developer",
+        "tech": "HTML5",
+        "desc": "I built a site for a community of game artists and posted weekly events. The original site is still available in the archive.",
         "archiveLink": true
       }
     ]
@@ -284,7 +314,7 @@
     "categories": [
       {
         "name": "Languages",
-        "items": "C, C++, Python"
+        "items": "Python, SQL, C, C++"
       },
       {
         "name": "Cloud & Platforms",
@@ -292,19 +322,19 @@
       },
       {
         "name": "Data Engineering",
-        "items": "Data Pipeline, ETL, HiveSQL, PySpark"
+        "items": "PySpark, ETL, HiveSQL"
       },
       {
-        "name": "Database Concepts",
-        "items": "Distributed Database, Disaggregated Database"
+        "name": "Databases",
+        "items": "TiDB, PostgreSQL, SQLite"
       },
       {
-        "name": "ML Platform",
-        "items": "PyTorch"
+        "name": "Systems & tracing",
+        "items": "Linux, eBPF, Prometheus"
       },
       {
-        "name": "ML Concepts",
-        "items": "Computer Vision, Explainable AI"
+        "name": "Machine learning",
+        "items": "PyTorch, Computer vision, Time series"
       }
     ]
   },
@@ -312,10 +342,10 @@
     "title": "Beyond research",
     "subtitle": "Beyond the code",
     "items": [
-      "Highly analytical and detail-oriented.",
-      "Deeply interested in database systems, query optimization, and the intersection of technology and financial markets.",
-      "Appreciates good aesthetics, humble to the surroundings.",
-      "Good at table tennis."
+      "I enjoy following a small anomaly until I can explain it.",
+      "I like learning how a database can answer the same question faster, and how markets react to new information.",
+      "I pay attention to typography, light and the way a page moves.",
+      "Away from the screen, I enjoy playing table tennis."
     ]
   },
   "papers": {

@@ -1,23 +1,28 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, GitBranch, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, GitBranch } from 'lucide-react';
 import { paper } from '../data/researchUpdates';
 
 export default function ResearchSpotlight() {
   const { i18n } = useTranslation();
   const zh = i18n.resolvedLanguage === 'zh';
-  return <article id="paper" data-guide-topic="paper" className="paper-spotlight surface">
+  return <article id="paper" data-guide-topic="paper" className="paper-spotlight">
     <div className="paper-copy">
-      <div className="paper-meta"><span className="eyebrow">{zh ? '最新研究 / 2026.10' : 'LATEST RESEARCH / 2026.10'}</span><span className="research-badge">{zh ? '第一作者 · 已投稿' : 'FIRST AUTHOR · SUBMITTED'}</span></div>
+      <div className="paper-meta">
+        <span className="eyebrow">{zh ? '第一作者 · 数据隐私' : 'First author · Data privacy'}</span>
+        <span className="research-badge">{zh ? 'EDBT 2027 · 修订中' : 'EDBT 2027 · In revision'}</span>
+      </div>
       <h3>{paper.title}</h3>
-      <p className="project-description">{zh ? '用温度平滑的投票机制，探索隐私保护与合成数据质量之间的平衡。BF-Soft 给出由策略图跨度与温度决定的紧致敏感度界，并分析软投票何时优于硬投票。' : 'Exploring the trade-off between privacy and synthetic data quality. BF-Soft uses temperature-smoothed voting with a tight sensitivity bound in policy-graph reach and temperature—and studies when it improves on hard voting.'}</p>
       <p className="paper-authors"><strong>Yingge Hu</strong> · Gautham Ramesh Babu · Mostafa Milani</p>
-      <div className="paper-links"><a className="text-link" href={paper.repository} target="_blank" rel="noopener noreferrer"><GitBranch size={17} />{zh ? '论文与复现代码' : 'Paper & reproducible code'}<ArrowUpRight size={16} /></a><span>{zh ? 'EDBT 2027 投稿 · 尚未录用' : 'Submitted to EDBT 2027 · not yet accepted'}</span></div>
-    </div>
-    <div className="privacy-visual" aria-hidden="true">
-      <div className="privacy-visual-heading"><ShieldCheck size={18} /><span>POLICY → PRIVACY</span></div>
-      <div className="vote-flow">{[34, 58, 83, 96, 72, 48, 27].map((width, i) => <span key={i} style={{ '--beam-width': `${width}%`, '--beam-delay': `${i * -.7}s` }}><i /><b /></span>)}</div>
-      <div className="privacy-equation"><span>BF-Soft</span><small>{zh ? '策略感知 · 温度平滑' : 'Policy-aware · temperature-smoothed'}</small></div>
-      <p>{zh ? '概念示意 · 非实验数据' : 'Concept illustration · not experimental data'}</p>
+      <p className="project-description">{zh ? '合成数据时，每条记录都必须把票投给唯一的候选项吗？我们提出 BF-Soft，让相近的候选项按距离分享一票。在保护范围较窄的数值策略下，隐私要求较强时，软投票降低了误差；要求较弱时，硬投票表现更好。' : 'What if a record could split its vote between nearby candidates? Our method, BF-Soft, reduced error under strong privacy constraints for narrow numeric policies. Hard voting worked better when those constraints were weaker.'}</p>
+      <div className="paper-links">
+        <a className="text-link" href={paper.repository} target="_blank" rel="noopener noreferrer">
+          <GitBranch size={16} />{zh ? '论文与复现代码' : 'Paper & code'}<ArrowUpRight size={16} />
+        </a>
+        <details className="detail-disclosure">
+          <summary>{zh ? '方法细节' : 'How it works'}</summary>
+          <p>{zh ? 'BF-Soft 用温度控制票数分布的平滑程度。我们推导出的紧致敏感度界只取决于策略图跨度和温度，与候选项数量无关。' : 'A temperature parameter controls how widely the vote spreads. We derived a tight sensitivity bound that depends on the reach of the policy graph and the temperature, independently of the number of candidates.'}</p>
+        </details>
+      </div>
     </div>
   </article>;
 }

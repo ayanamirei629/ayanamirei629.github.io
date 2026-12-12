@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Keep source reports and private working notes out of the public repository.
+/public/research/
+/public/og-quant-report*.png
+/personal-info/portfolio-update-*.txt
+__pycache__/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

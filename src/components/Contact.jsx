@@ -11,5 +11,32 @@ const links = [
 export default function Contact() {
   const { t, i18n } = useTranslation();
   const zh = i18n.resolvedLanguage === 'zh';
-  return <section id="contact" className="contact-section" aria-labelledby="contact-title"><div className="site-container contact-grid"><div><p className="eyebrow">{zh ? '保持联系' : 'GET IN TOUCH'}</p><h2 id="contact-title">{zh ? '从一个想法，\n开始交流。' : 'Good conversations\nstart with an idea.'}</h2><a className="contact-email" href="mailto:yhu893@uwo.ca">yhu893@uwo.ca<ArrowUpRight size={25} /></a><a className="contact-secondary-email" href="mailto:yingge.hu@alumni.utoronto.ca">yingge.hu@alumni.utoronto.ca</a></div><div className="contact-details"><p><MapPin size={16} />{t('hero.location')}</p><a href="tel:+16478601462">+1 647-860-1462</a><div className="contact-socials">{links.map(({ icon: Icon, href, label }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer"><Icon size={17} />{label}<ArrowUpRight size={15} /></a>)}</div><p className="wechat">{zh ? '微信' : 'WeChat'}: Followtherabbit411</p></div></div></section>;
+  return (
+    <section id="contact" className="closing-contact" aria-labelledby="contact-title">
+      <div className="site-container">
+        <p className="closing-label">{zh ? '保持联系' : 'Get in touch'}</p>
+        <h2 id="contact-title">
+          {zh ? '从一个想法，' : 'Good conversations'}<br />
+          <em>{zh ? '开始交流。' : 'start with an idea.'}</em>
+        </h2>
+        <div className="closing-email">
+          <a href="mailto:yhu893@uwo.ca">yhu893@uwo.ca <ArrowUpRight size={22} strokeWidth={1.6} aria-hidden="true" /></a>
+          <a href="mailto:yingge.hu@alumni.utoronto.ca">yingge.hu@alumni.utoronto.ca</a>
+        </div>
+        <nav className="closing-links" aria-label={zh ? '社交平台' : 'Social profiles'}>
+          {links.map(({ icon: Icon, href, label }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              <Icon size={17} strokeWidth={1.5} aria-hidden="true" />{label}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+        <div className="closing-details">
+          <p><MapPin size={14} strokeWidth={1.6} aria-hidden="true" />{t('hero.location')}</p>
+          <a href="tel:+16478601462">+1 647-860-1462</a>
+          <p>{zh ? '微信' : 'WeChat'}&nbsp; Followtherabbit411</p>
+        </div>
+      </div>
+    </section>
+  );
 }

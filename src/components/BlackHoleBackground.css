@@ -1,0 +1,140 @@
+.orbit-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 73% 38%, #13181f66 1%, transparent 62%),
+    #050608;
+}
+.hero .orbit-sky { mask-image: linear-gradient(black 71%, transparent 99%); }
+.orbit-sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/space/stars.svg') 20% 6% / 760px auto;
+  opacity: .8;
+}
+.orbit-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #050608, transparent 15%),
+    linear-gradient(90deg, #05060833 25%, transparent 56%),
+    linear-gradient(180deg, #05060888, transparent 18%);
+}
+.orbit-plane {
+  position: absolute;
+  width: min(87vw, 153svh, 1650px);
+  aspect-ratio: 3 / 2;
+  left: min(73%, calc(50% + 367px));
+  top: 49%;
+  translate: -50% -50%;
+  mask-image: linear-gradient(90deg, transparent, #0004 12%, black 30%, black 90%, transparent),
+    linear-gradient(0deg, transparent, black 14%, black 89%, transparent);
+  mask-composite: intersect;
+}
+.orbit-plane :is(canvas, picture, img) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.orbit-plane canvas { animation: disk-light .65s ease-out; }
+@keyframes disk-light { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 701px) and (max-aspect-ratio: 11/10) {
+  .hero .orbit-plane { top: 48%; left: 76%; width: 93vw; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .hero .orbit-sky::after {
+    background: linear-gradient(0deg, #050608, transparent 17%),
+      linear-gradient(90deg, #05060877 30%, #05060899 43%, transparent 60%);
+  }
+}
+@media (max-width: 700px) {
+  .hero .orbit-plane { top: calc(70px + var(--art-height) * .5); left: 53%; width: calc(var(--art-height) * 1.88); }
+  .hero .orbit-sky::after {
+    background: linear-gradient(180deg, #050608aa, transparent 11%, transparent calc(var(--art-height) * .9), #050608f0 calc(var(--art-height) + 90px), transparent 75%, #050608 100%);
+  }
+}
+html:has(.observatory[open]) { overflow: hidden; }
+.observatory {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #050608;
+  color: #f6f1e7;
+  overflow: hidden;
+}
+.observatory::backdrop { background: #050608; }
+.observatory .orbit-sky { pointer-events: auto; }
+.observatory .orbit-sky::after { background: linear-gradient(0deg, #050608cc, transparent 15%, transparent 87%, #05060899); }
+.observatory .orbit-plane {
+  left: 50%;
+  top: 50%;
+  width: min(132vw, 176dvh);
+  mask-image: radial-gradient(ellipse 67% 54% at 50% 50%, black 65%, transparent 96%);
+  animation: enter-orbit 1.2s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes enter-orbit { from { scale: .82; opacity: .45; } to { scale: 1; opacity: 1; } }
+html[data-motion="paused"] .observatory .orbit-plane,
+html[data-motion="paused"] .orbit-plane canvas { animation: none; }
+.observatory-head, .observatory-tools {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  left: 0;
+  right: 0;
+  padding: 0 clamp(24px, 5vw, 88px);
+}
+.observatory-head { justify-content: space-between; top: max(20px, 4vh); }
+.observatory-head h2 { font: 400 clamp(28px, 3.2vw, 48px)/1.1 'Instrument Serif', serif; }
+.observatory-tools { bottom: max(18px, 5vh); justify-content: center; }
+.observatory button {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  border-radius: 99px;
+  background: #101114bf;
+  color: var(--white);
+  border: 1px solid #f9e6cb38;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 13px;
+}
+.observatory-tools button { padding: 0 17px; }
+.observatory button:hover, .observatory button[aria-pressed=true] { background: #35291e; border-color: #dfa85e; }
+.orbit-labels { position: absolute; inset: 0; z-index: 1; container-type: size; }
+.orbit-labels span {
+  position: absolute;
+  white-space: nowrap;
+  color: white;
+  font-size: clamp(12px, 1.1vw, 17px);
+  text-shadow: 0 1px 4px #000, 0 0 10px #000;
+  line-height: 1;
+}
+.orbit-labels span::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 8px);
+  height: calc(13cqh - 16px);
+  width: 1px;
+  background: linear-gradient(#ffdca980,#ffdeb5);
+}
+.orbit-ring { top: 14%; left: 43%; translate: -50% -50%; }
+.orbit-ring::after, .orbit-disk::after { left: 50%; }
+.orbit-shadow { top: 48%; left: 49.5%; translate: -50% -50%; }
+.orbit-shadow::after { display: none; }
+.orbit-disk { top: 71%; left: 68%; translate: -50% 0; }
+.orbit-labels .orbit-disk::after { transform: rotate(180deg); top: auto; bottom: calc(100% + 8px); height: calc(14cqh - 8px); }
+@media (max-aspect-ratio: 1/1) {
+  .observatory .orbit-plane { width: 156vw; }
+  .orbit-disk { left: 69%; }
+}
+@media (max-width: 400px) { .observatory-tools { gap: 8px; padding-inline: 8px; } .observatory-tools button { padding-inline: 13px; } }
