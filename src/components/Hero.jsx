@@ -35,10 +35,16 @@ export default function Hero() {
             : 'I study data privacy and build systems for machine learning and quantitative research.'}</p>
           <div className="hero-identity">
             <img src={base + 'avatar-96.webp'} srcSet={base + 'avatar-144.webp 3x'} alt="" width="42" height="42" />
-            <div>
-              <p>{zh ? '计算机科学硕士' : 'MSc in Computer Science'}</p>
-              <span>{zh ? '韦仕敦大学 · 加拿大' : 'Western University · Canada'}</span>
-            </div>
+            <ul className="hero-degrees">
+              <li>
+                <p>{zh ? '计算机科学硕士' : 'MSc in Computer Science'}</p>
+                <span>{zh ? '韦仕敦大学 · 加拿大' : 'Western University · Canada'}</span>
+              </li>
+              <li>
+                <p>{zh ? '计算机工程学士' : 'BASc in Computer Engineering'}</p>
+                <span>{zh ? '多伦多大学 ECE · 加拿大' : 'U of T ECE · Canada'}</span>
+              </li>
+            </ul>
           </div>
           <div className="hero-actions">
             <a className="hero-primary" href="#projects">{zh ? '探索研究成果' : 'Explore my work'}<ArrowDownRight size={19} strokeWidth={1.8} /></a>
